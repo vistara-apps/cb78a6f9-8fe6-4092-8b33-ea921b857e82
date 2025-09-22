@@ -10,6 +10,18 @@
   --surface: hsl(150, 10%, 100%);
   --muted: hsl(150, 10%, 95%);
   --border: hsl(150, 10%, 90%);
+  --secondary: hsl(150, 20%, 85%);
+  --muted-foreground: hsl(150, 10%, 40%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --input: hsl(150, 10%, 90%);
+  --ring: hsl(150, 60%, 45%);
+  --radius: 16px;
+  --chart-1: hsl(150, 60%, 45%);
+  --chart-2: hsl(35, 90%, 55%);
+  --chart-3: hsl(150, 20%, 85%);
+  --chart-4: hsl(150, 10%, 40%);
+  --chart-5: hsl(150, 10%, 95%);
 }
 
 * {
