@@ -1,0 +1,30 @@
+{
+  "accountAssociation": {
+    "header": "",
+    "payload": "",
+    "signature": ""
+  },
+  "frame": {
+    "version": "1",
+    "name": "EcoTrack",
+    "subtitle": "Built with Zara",
+    "description": "EcoTrack is a Base Mini App built with Zara.",
+    "iconUrl": "https://0co.to/images/zara-2.png",
+    "homeUrl": "https://cb78a6f98fe640928b33ea921b857e82-ufin.vercel.app",
+    "splashImageUrl": "https://cb78a6f98fe640928b33ea921b857e82-ufin.vercel.app/splash.png",
+    "splashBackgroundColor": "#000000",
+    "heroImageUrl": "https://cb78a6f98fe640928b33ea921b857e82-ufin.vercel.app/image.png",
+    "tagline": "EcoTrack",
+    "screenshotUrls": [
+      "https://cb78a6f98fe640928b33ea921b857e82-ufin.vercel.app/screenshot.png",
+      "https://cb78a6f98fe640928b33ea921b857e82-ufin.vercel.app/screenshot.png"
+    ],
+    "primaryCategory": "social",
+    "tags": [
+      "base",
+      "miniapp",
+      "onchainkit"
+    ],
+    "webhookUrl": "https://cb78a6f98fe640928b33ea921b857e82-ufin.vercel.app/api/webhook"
+  }
+}
