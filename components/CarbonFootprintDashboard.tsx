@@ -63,7 +63,7 @@ export function CarbonFootprintDashboard() {
           </div>
 
           <div className="text-xs text-green-600">
-            Keep it up! You're doing great for the planet 🌱
+            Keep it up! You&apos;re doing great for the planet 🌱
           </div>
         </CardContent>
       </Card>
