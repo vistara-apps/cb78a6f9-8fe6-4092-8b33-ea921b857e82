@@ -1,0 +1,164 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  userId        String   @id @unique
+  farcasterId   String?  @unique
+  walletAddress String   @unique
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Profile data
+  displayName String?
+  avatar      String?
+  bio         String?
+
+  // Carbon tracking data
+  carbonScore         Float @default(0) // Current monthly carbon footprint in kg CO2e
+  ecoCoinsBalance     Int   @default(0)
+  totalChallengesCompleted Int @default(0)
+  totalEcoCoinsEarned Int   @default(0)
+
+  // Energy data
+  monthlyConsumption Float @default(0) // kWh
+  energyCost         Float @default(0) // USD
+  energySource       String @default("grid") // 'grid' | 'solar' | 'wind' | 'mixed'
+  energyLastUpdated  DateTime @default(now())
+
+  // Food data
+  dietType           String @default("omnivore") // 'vegan' | 'vegetarian' | 'omnivore' | 'pescatarian'
+  foodLastUpdated    DateTime @default(now())
+
+  // Transport data
+  primaryTransportMode String @default("car") // 'car' | 'bus' | 'train' | 'bike' | 'walk' | 'plane'
+  transportLastUpdated DateTime @default(now())
+
+  // Relations
+  energyLogs     EnergyLog[]
+  foodEntries    FoodEntry[]
+  transportEntries TransportEntry[]
+  achievements   Achievement[]
+  participants   Participant[]
+  socialPosts    SocialPost[]
+
+  @@map("users")
+}
+
+model EnergyLog {
+  logId         String   @id @default(cuid())
+  userId        String
+  timestamp     DateTime @default(now())
+  consumptionKWh Float
+  cost          Float
+  source        String   // 'grid' | 'solar' | 'wind' | 'mixed'
+  carbonImpact  Float   // kg CO2e
+
+  user User @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@map("energy_logs")
+}
+
+model FoodEntry {
+  entryId           String   @id @default(cuid())
+  userId            String
+  timestamp         DateTime @default(now())
+  foodType          String   // 'beef' | 'pork' | 'chicken' | 'fish' | 'vegetables' | 'dairy' | 'grains' | 'other'
+  carbonImpactKgCO2e Float
+  quantity          Float   // servings or grams
+  mealType          String? // 'breakfast' | 'lunch' | 'dinner' | 'snack'
+
+  user User @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@map("food_entries")
+}
+
+model TransportEntry {
+  entryId           String   @id @default(cuid())
+  userId            String
+  timestamp         DateTime @default(now())
+  transportMode     String   // 'car' | 'bus' | 'train' | 'bike' | 'walk' | 'plane'
+  distanceKm        Float
+  carbonImpactKgCO2e Float
+  purpose           String?  // 'commute' | 'shopping' | 'leisure' | 'business'
+
+  user User @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@map("transport_entries")
+}
+
+model Challenge {
+  challengeId   String   @id @default(cuid())
+  name          String
+  description   String
+  category      String   // 'energy' | 'food' | 'transport' | 'general'
+  startDate     DateTime
+  endDate       DateTime
+  rewardAmount  Int      // EcoCoins
+  targetValue   Float    // Target reduction or completion metric
+  unit          String   // 'kWh', 'kg CO2e', 'meals', 'km', etc.
+  participants  Int      @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  participants Participant[]
+
+  @@map("challenges")
+}
+
+model Participant {
+  participantId String   @id @default(cuid())
+  userId        String
+  challengeId   String
+  joinedAt      DateTime @default(now())
+  progress      Float    @default(0) // Current progress value
+  targetValue   Float    // Challenge target
+  status        String   @default("active") // 'active' | 'completed' | 'failed'
+  completedAt   DateTime?
+  rewardClaimed Boolean  @default(false)
+
+  user     User     @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  challenge Challenge @relation(fields: [challengeId], references: [challengeId], onDelete: Cascade)
+
+  @@unique([userId, challengeId])
+  @@map("participants")
+}
+
+model Achievement {
+  id          String   @id @default(cuid())
+  userId      String
+  name        String
+  description String
+  icon        String
+  category    String   // 'energy' | 'food' | 'transport' | 'social' | 'general'
+  unlockedAt  DateTime @default(now())
+  rarity      String   @default("common") // 'common' | 'rare' | 'epic' | 'legendary'
+
+  user User @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@map("achievements")
+}
+
+model SocialPost {
+  postId          String   @id @default(cuid())
+  userId          String
+  type            String   // 'achievement' | 'challenge_completion' | 'milestone'
+  content         String
+  farcasterCastId String?  @unique
+  createdAt       DateTime @default(now())
+  likes           Int      @default(0)
+  shares          Int      @default(0)
+
+  user User @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@map("social_posts")
+}
+
